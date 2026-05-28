@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cffofpuars3nb"]
+
+[ext_resource type="PackedScene" uid="uid://40tg2hm0p8x6" path="res://scenes/enemyBullet.tscn" id="1_abfih"]
+[ext_resource type="Script" uid="uid://48knc4gurj6j" path="res://scripts/enemies/enemyData.gd" id="1_vdb2r"]
+
+[resource]
+script = ExtResource("1_vdb2r")
+name = "Turrel"
+bulletScene = ExtResource("1_abfih")
+bulletSpeed = 1000.0
+metadata/_custom_type_script = "uid://48knc4gurj6j"

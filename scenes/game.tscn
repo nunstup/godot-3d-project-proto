@@ -1,0 +1,508 @@
+[gd_scene format=3 uid="uid://dfpwchnjd8gtc"]
+
+[ext_resource type="Material" uid="uid://dwkh4s1n1wva0" path="res://playerMat.tres" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://43xfs0xesh0r" path="res://scripts/gameManager.gd" id="1_eow3j"]
+[ext_resource type="Script" uid="uid://f81pnla00ggh" path="res://scripts/playerController.gd" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://dl4klqtvilkyp" path="res://scripts/cameraBehaviour.gd" id="1_ryrav"]
+[ext_resource type="Script" uid="uid://bwyash8ycg7fx" path="res://scenes/levelGenerator.gd" id="2_0tnpc"]
+[ext_resource type="Script" uid="uid://vk2y7b6l76dr" path="res://scenes/itemSlot.gd" id="2_ca42v"]
+[ext_resource type="Sky" uid="uid://dytc1mwh8udxe" path="res://new_sky.tres" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://bshecnws8yxe2" path="res://sprites/ui/Yellow/Double/star.png" id="2_kvuet"]
+[ext_resource type="PackedScene" uid="uid://dfd74d0cqe41s" path="res://rooms/anyroom_1.tscn" id="3_kvpfn"]
+[ext_resource type="Resource" uid="uid://bsnh76pignfic" path="res://scripts/items/scrap.tres" id="3_rysoc"]
+[ext_resource type="PackedScene" uid="uid://vkucta1epjc" path="res://rooms/anyroom_2.tscn" id="4_dinhu"]
+[ext_resource type="Resource" uid="uid://1068qg272ei" path="res://scripts/weapons/riffle.tres" id="5_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://bfvt4i8snhvum" path="res://rooms/exitroom.tscn" id="5_dinhu"]
+[ext_resource type="PackedScene" uid="uid://drqp66xfadd4w" path="res://rooms/startroom.tscn" id="6_dinhu"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_trtic"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7jktm"]
+height = 2.9506836
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jktm"]
+albedo_color = Color(0.25280026, 0.25483075, 0.32195932, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ryrav"]
+material = SubResource("StandardMaterial3D_7jktm")
+radius = 0.3
+height = 5.06
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eow3j"]
+albedo_color = Color(0.49353963, 0.29812682, 0.18183607, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j5wjh"]
+material = SubResource("StandardMaterial3D_eow3j")
+radius = 0.7
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5wjh"]
+albedo_color = Color(0.471165, 0.29295623, 0.16386926, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vef74"]
+material = SubResource("StandardMaterial3D_j5wjh")
+radius = 5.608
+height = 25.452
+
+[sub_resource type="BoxMesh" id="BoxMesh_feb5d"]
+size = Vector3(1.045, 0.29, 0.31)
+
+[sub_resource type="SphereMesh" id="SphereMesh_feb5d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryrav"]
+albedo_color = Color(0.46189284, 0.12497384, 0.7224737, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eow3j"]
+material = SubResource("StandardMaterial3D_ryrav")
+
+[sub_resource type="Environment" id="Environment_feb5d"]
+background_mode = 1
+background_color = Color(0.08925442, 0.03558307, 0.18981653, 1)
+sky = ExtResource("2_e2o6t")
+ambient_light_source = 3
+reflected_light_source = 2
+ssao_radius = 0.94
+ssao_intensity = 5.71
+ssao_power = 0.5122645
+ssao_light_affect = 1.0
+ssao_ao_channel_affect = 1.0
+ssil_radius = 1.71
+ssil_sharpness = 0.62
+ssil_normal_rejection = 0.53
+sdfgi_cascades = 6
+sdfgi_min_cell_size = 8.2
+glow_normalized = true
+glow_intensity = 3.1
+glow_strength = 0.89
+fog_mode = 1
+fog_light_color = Color(0.21860334, 0.5335285, 0.99999994, 1)
+fog_density = 1.0
+fog_depth_curve = 0.3077862
+fog_depth_begin = 0.0
+fog_depth_end = 0.0
+volumetric_fog_albedo = Color(0, 0.49803922, 0.93333334, 1)
+volumetric_fog_emission_energy = 263.1
+volumetric_fog_gi_inject = 2.32
+volumetric_fog_anisotropy = 0.51
+volumetric_fog_length = 138.99
+volumetric_fog_detail_spread = 3.8637445
+volumetric_fog_ambient_inject = 5.66
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_fc0e3"]
+
+[sub_resource type="Compositor" id="Compositor_7jktm"]
+
+[node name="rootNode" type="Node3D" unique_id=1797540726]
+
+[node name="interface" type="CanvasLayer" parent="." unique_id=683210702]
+
+[node name="inventory" type="PanelContainer" parent="interface" unique_id=447031232]
+self_modulate = Color(0, 0, 0, 1)
+offset_left = 43.651306
+offset_top = 43.651276
+offset_right = 459.6513
+offset_bottom = 459.65128
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/inventory" unique_id=226528884]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="interface/inventory/MarginContainer" unique_id=457268660]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="ItemSlot" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=1028845901]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+item = ExtResource("3_rysoc")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot" unique_id=1487179944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot2" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=764446258]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+item = ExtResource("3_rysoc")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot2" unique_id=107287740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot3" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=305874305]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot3" unique_id=1891334123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot4" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=1254768213]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot4" unique_id=1606892396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot5" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=1781913519]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot5" unique_id=1312994456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot6" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=2002146835]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot6" unique_id=1532834396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot7" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=1868202832]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot7" unique_id=33319304]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot8" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=1276725584]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot8" unique_id=1480826401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot9" type="Panel" parent="interface/inventory/MarginContainer/GridContainer" unique_id=682826465]
+material = SubResource("CanvasItemMaterial_trtic")
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("2_ca42v")
+
+[node name="Icon" type="TextureRect" parent="interface/inventory/MarginContainer/GridContainer/ItemSlot9" unique_id=108015770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="stats" type="Panel" parent="interface" unique_id=1204425135]
+process_mode = 3
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+offset_left = 42.092285
+offset_top = 41.37439
+offset_right = 538.0923
+offset_bottom = 137.37439
+
+[node name="heartContainer" type="GridContainer" parent="interface/stats" unique_id=1803221502]
+layout_direction = 2
+layout_mode = 0
+offset_right = 496.0
+offset_bottom = 96.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+columns = 6
+
+[node name="heartContainer" type="Panel" parent="interface/stats/heartContainer" unique_id=882729692]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="heart" type="TextureRect" parent="interface/stats/heartContainer/heartContainer" unique_id=1372699031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 32.0
+offset_bottom = 24.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("2_kvuet")
+expand_mode = 5
+stretch_mode = 2
+
+[node name="heartContainer2" type="Panel" parent="interface/stats/heartContainer" unique_id=1870483417]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="heart" type="TextureRect" parent="interface/stats/heartContainer/heartContainer2" unique_id=488089321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 32.0
+offset_bottom = 24.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("2_kvuet")
+stretch_mode = 2
+
+[node name="heartContainer3" type="Panel" parent="interface/stats/heartContainer" unique_id=1376515559]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="heart" type="TextureRect" parent="interface/stats/heartContainer/heartContainer3" unique_id=2068663182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 32.0
+offset_bottom = 24.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("2_kvuet")
+stretch_mode = 2
+
+[node name="heartContainer4" type="Panel" parent="interface/stats/heartContainer" unique_id=543660818]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="heart" type="TextureRect" parent="interface/stats/heartContainer/heartContainer4" unique_id=45845624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 32.0
+offset_bottom = 24.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("2_kvuet")
+stretch_mode = 2
+
+[node name="heartContainer5" type="Panel" parent="interface/stats/heartContainer" unique_id=766700195]
+self_modulate = Color(1, 1, 1, 0)
+clip_contents = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="heart" type="TextureRect" parent="interface/stats/heartContainer/heartContainer5" unique_id=1653570094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 32.0
+offset_bottom = 24.000015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.715, 0.715)
+texture = ExtResource("2_kvuet")
+stretch_mode = 2
+
+[node name="levelGenerator" type="Node3D" parent="." unique_id=1032972157 groups=["level"]]
+process_mode = 3
+script = ExtResource("2_0tnpc")
+roomAmount = 5
+roomScenes = Array[PackedScene]([ExtResource("3_kvpfn"), ExtResource("4_dinhu")])
+exitRoomScene = ExtResource("5_dinhu")
+startRoomScene = ExtResource("6_dinhu")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="levelGenerator" unique_id=608498363]
+
+[node name="gameManager" type="Node3D" parent="." unique_id=1412970888]
+process_mode = 3
+script = ExtResource("1_eow3j")
+
+[node name="game" type="Node3D" parent="." unique_id=1020938579]
+process_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="game" unique_id=1753158742]
+transform = Transform3D(1, 0, 0, 0, 0.7660444, 0.6427875, 0, -0.6427875, 0.7660444, 3, 13.87133, 7.871334)
+fov = 50.0
+size = 20.0
+script = ExtResource("1_ryrav")
+positionOffset = Vector3(0, 37, 22)
+xAngle = -3.325
+lerpSpeed = 1.0
+
+[node name="player" type="CharacterBody3D" parent="game" unique_id=206547170 node_paths=PackedStringArray("muzzle") groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_feb5d")
+movementSpeed = 18
+acceleration = 275
+gravity = 40
+jumpStrenght = 13
+maxFallSpeed = 20
+weapon = ExtResource("5_0tnpc")
+muzzle = NodePath("muzzle")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game/player" unique_id=196982810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4755503, 0)
+shape = SubResource("CapsuleShape3D_7jktm")
+
+[node name="gunModelBlockout" type="Node3D" parent="game/player" unique_id=1561958738]
+transform = Transform3D(0.9986323, 0, 0.052283674, 0, 1, 0, -0.052283674, 0, 0.9986323, 0.63171816, 0, 0)
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="game/player/gunModelBlockout" unique_id=1673971648]
+transform = Transform3D(0.30201402, 0, -2.220446e-16, 0, -1.3201451e-08, 0.302014, 0, -0.30201402, -1.32014515e-08, -0.029890537, 0.4959699, -1)
+mesh = SubResource("CapsuleMesh_ryrav")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="game/player/gunModelBlockout" unique_id=47395955]
+transform = Transform3D(0.302014, 0, 0, 0, 0.15886119, 0.2568571, 0, -0.2568571, 0.15886119, -0.029890692, 0.46858418, -0.08030908)
+mesh = SubResource("CapsuleMesh_j5wjh")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="game/player/gunModelBlockout" unique_id=197418143]
+transform = Transform3D(0.302014, 0, 0, 0, -1.3201451e-08, 0.302014, 0, -0.302014, -1.3201451e-08, -0.029890597, 0.6599835, -1)
+mesh = SubResource("CapsuleMesh_ryrav")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="game/player/gunModelBlockout" unique_id=1120214473]
+transform = Transform3D(0.02714964, -1.8626451e-09, 0, 0, -1.5860722e-09, -0.027149638, 0, 0.036285106, -1.1867483e-09, -0.035223972, 0.48841202, -1.0591929)
+mesh = SubResource("CapsuleMesh_vef74")
+
+[node name="playerModelBlockout" type="Node3D" parent="game/player" unique_id=135377625]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="game/player/playerModelBlockout" unique_id=1179253046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4533972, -0.41552854)
+material_override = ExtResource("1_80nbo")
+mesh = SubResource("BoxMesh_feb5d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="game/player/playerModelBlockout" unique_id=428819023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4533972, 0)
+material_override = ExtResource("1_80nbo")
+mesh = SubResource("SphereMesh_feb5d")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="game/player/playerModelBlockout" unique_id=1357401594]
+material_override = ExtResource("1_80nbo")
+mesh = SubResource("CapsuleMesh_eow3j")
+
+[node name="muzzle" type="Node3D" parent="game/player" unique_id=1317677408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52652216, 0.6, -1.6499337)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="game" unique_id=1874318985]
+transform = Transform3D(-0.48296294, 0.7718344, 0.41354397, 0.1294095, -0.40417507, 0.905481, 0.8660254, 0.49083027, 0.09531887, 0, 0, 0)
+shadow_enabled = true
+shadow_normal_bias = 3.315
+shadow_transmittance_bias = 16.0
+shadow_blur = 0.551
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="game/DirectionalLight3D" unique_id=595082278]
+environment = SubResource("Environment_feb5d")
+camera_attributes = SubResource("CameraAttributesPractical_fc0e3")
+compositor = SubResource("Compositor_7jktm")

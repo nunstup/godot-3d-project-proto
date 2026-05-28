@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://40tg2hm0p8x6"]
+
+[ext_resource type="Script" uid="uid://bgkldnjwmti0i" path="res://scripts/bulletBehaviour.gd" id="1_cnfm6"]
+[ext_resource type="Material" uid="uid://qj4510iaossr" path="res://enemyBulletMat.tres" id="2_fibny"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cnfm6"]
+albedo_color = Color(0.633915, 0, 0.11000208, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cnfm6"]
+material = SubResource("StandardMaterial3D_cnfm6")
+radius = 12.327
+height = 78.82
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v7oki"]
+radius = 0.13671875
+height = 0.89941406
+
+[node name="bullet" type="CharacterBody3D" unique_id=916969820 groups=["enemies"]]
+script = ExtResource("1_cnfm6")
+speed = 750
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1460999829]
+transform = Transform3D(0.011249996, 0, 0, 0, -4.917529e-10, -0.011249996, 0, 0.011249996, -4.917529e-10, 0, 0, 0)
+material_override = ExtResource("2_fibny")
+mesh = SubResource("CapsuleMesh_cnfm6")
+
+[node name="collisionChecker" type="Area3D" parent="." unique_id=2052640054]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collisionChecker" unique_id=1314899073]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_v7oki")
+
+[connection signal="area_entered" from="collisionChecker" to="." method="_on_collision_checker_area_entered"]
+[connection signal="body_entered" from="collisionChecker" to="." method="_on_collision_checker_body_entered"]

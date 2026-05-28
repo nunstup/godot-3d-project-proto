@@ -1,0 +1,8 @@
+[gd_resource type="Sky" format=3 uid="uid://dytc1mwh8udxe"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fo4t3"]
+sky_top_color = Color(0.46147728, 0.48885268, 0.7422817, 1)
+energy_multiplier = 5.0
+
+[resource]
+sky_material = SubResource("ProceduralSkyMaterial_fo4t3")

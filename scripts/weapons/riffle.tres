@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://1068qg272ei"]
+
+[ext_resource type="Script" uid="uid://c5fxa37rkblqs" path="res://scripts/weapons/weaponData.gd" id="1_idr56"]
+[ext_resource type="PackedScene" uid="uid://ng7p76dkuaf1" path="res://scenes/bullet.tscn" id="1_safwi"]
+[ext_resource type="Texture2D" uid="uid://cqjroj4klputh" path="res://sprites/ui/Red/Double/icon_cross.png" id="2_adk5r"]
+
+[resource]
+script = ExtResource("1_idr56")
+name = "Riffle"
+icon = ExtResource("2_adk5r")
+bulletScene = ExtResource("1_safwi")
+shootingDelay = 0.3
+bulletSpeed = 2500.0
+metadata/_custom_type_script = "uid://c5fxa37rkblqs"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bsnh76pignfic"]
+
+[ext_resource type="Texture2D" uid="uid://5p2urlhecsby" path="res://sprites/ui/Grey/Double/star.png" id="1_ilopo"]
+[ext_resource type="Script" uid="uid://tqjap3egrvnv" path="res://scripts/items/itemData.gd" id="1_ye8i3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2fbyg"]
+
+[resource]
+script = ExtResource("1_ye8i3")
+name = "Scrap"
+icon = ExtResource("1_ilopo")
+mesh = SubResource("CylinderMesh_2fbyg")
+metadata/_custom_type_script = "uid://tqjap3egrvnv"

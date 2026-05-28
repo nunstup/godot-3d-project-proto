@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://2gev10ml1mna"]
+
+[ext_resource type="Script" uid="uid://vk2y7b6l76dr" path="res://scenes/itemSlot.gd" id="1_lw6my"]
+[ext_resource type="Script" uid="uid://dep6e1po4ervn" path="res://scenes/inventoryManager.gd" id="1_uidac"]
+[ext_resource type="Resource" uid="uid://bsnh76pignfic" path="res://scripts/items/scrap.tres" id="3_s0di0"]
+
+[node name="interface" type="Control" unique_id=992501304]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="inventory" type="Panel" parent="." unique_id=1043051811]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.05
+anchor_right = 0.358
+anchor_bottom = 0.95000005
+offset_left = 51.0
+offset_right = 51.639954
+grow_vertical = 2
+script = ExtResource("1_uidac")
+
+[node name="MarginContainer" type="MarginContainer" parent="inventory" unique_id=226528884]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="inventory/MarginContainer" unique_id=457268660]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="ItemSlot" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=1028845901]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+item = ExtResource("3_s0di0")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot" unique_id=1487179944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot2" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=764446258]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+item = ExtResource("3_s0di0")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot2" unique_id=107287740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot3" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=305874305]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot3" unique_id=1891334123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot4" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=1254768213]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot4" unique_id=1606892396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot5" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=1781913519]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot5" unique_id=1312994456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot6" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=2002146835]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot6" unique_id=1532834396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot7" type="Panel" parent="inventory/MarginContainer/GridContainer" unique_id=1868202832]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+script = ExtResource("1_lw6my")
+
+[node name="Icon" type="TextureRect" parent="inventory/MarginContainer/GridContainer/ItemSlot7" unique_id=33319304]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5

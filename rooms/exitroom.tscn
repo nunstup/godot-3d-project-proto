@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfvt4i8snhvum"]
+
+[ext_resource type="Material" uid="uid://cjrgohlaxo5h3" path="res://prot.tres" id="1_5nb0a"]
+[ext_resource type="PackedScene" uid="uid://yu1kcb0x2w3v" path="res://transfer.tscn" id="2_82akg"]
+
+[node name="exitroom" type="CSGPolygon3D" unique_id=1978818178 groups=["level"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+use_collision = true
+flip_faces = true
+polygon = PackedVector2Array(-4, -32, 32, -32, 32, -12, 4, -12, 4, 0, -4, 0)
+depth = 10.0
+material = ExtResource("1_5nb0a")
+
+[node name="exitPoint" type="Node3D" parent="." unique_id=2072161099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
+
+[node name="transfer" parent="." unique_id=685940531 instance=ExtResource("2_82akg")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 23, -31.5, -4)

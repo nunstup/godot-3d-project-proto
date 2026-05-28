@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uv7gjo5rfein"]
+
+[ext_resource type="Script" uid="uid://ytf5tje2vagc" path="res://scripts/turretBehaviour.gd" id="1_ncopo"]
+[ext_resource type="Resource" uid="uid://cffofpuars3nb" path="res://scripts/enemies/turrel.tres" id="2_el7wl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc0e3"]
+albedo_color = Color(0.312504, 0.2646764, 0.33487695, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryrav"]
+material = SubResource("StandardMaterial3D_fc0e3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
+size = Vector3(1, 2, 1)
+
+[node name="turrel" type="CharacterBody3D" unique_id=79954508 groups=["enemies"]]
+script = ExtResource("1_ncopo")
+enemyData = ExtResource("2_el7wl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=849038652]
+transform = Transform3D(0.8640201, 0, 0, 0, 0.79316884, 0, 0, 0, 0.84000003, 0, 2.0979886, -1.1164591)
+mesh = SubResource("BoxMesh_ryrav")
+
+[node name="muzzle" type="Node3D" parent="MeshInstance3D2" unique_id=1356040492]
+transform = Transform3D(1.6203325, 0, 0, 0, 1.7650714, 0, 0, 0, 1.6666664, 0, 0, -0.33333302)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=951973873]
+transform = Transform3D(1.4, 0, 0, 0, 2.8, 0, 0, 0, 1.4, 0, 1.3979889, 0.0035411417)
+mesh = SubResource("BoxMesh_ryrav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1246835365]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 1.3979889, 0.0035411417)
+shape = SubResource("BoxShape3D_7jktm")

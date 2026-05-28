@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dfd74d0cqe41s"]
+
+[ext_resource type="Material" uid="uid://cjrgohlaxo5h3" path="res://prot.tres" id="1_shxel"]
+[ext_resource type="PackedScene" uid="uid://uv7gjo5rfein" path="res://scenes/turret.tscn" id="2_y4yse"]
+
+[node name="anyroom1" type="CSGPolygon3D" unique_id=1978818178 groups=["level"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+use_collision = true
+flip_faces = true
+polygon = PackedVector2Array(-12, -44, -8, -48, 8, -48, 12, -44, 12, -36, 20, -36, 24, -32, 24, -16, 20, -12, 12, -12, 6, -12, 4, 0, -4, 0, -5, -12, -12, -12, -20, -12, -24, -16, -24, -32, -20, -36, -12, -36)
+depth = 10.0
+material = ExtResource("1_shxel")
+
+[node name="exitPoint" type="Node3D" parent="." unique_id=2072161099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -48, 0)
+
+[node name="turrel" parent="." unique_id=79954508 instance=ExtResource("2_y4yse")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -17.392893, -29.658432, 3.20376e-06)
+
+[node name="turrel2" parent="." unique_id=1562408540 instance=ExtResource("2_y4yse")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16.381056, -15.28328, 6.680534e-07)
+
+[node name="turrel3" parent="." unique_id=824970792 instance=ExtResource("2_y4yse")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 15.955872, -33.054096, 1.4448404e-06)
+
+[node name="turrel4" parent="." unique_id=1176141115 instance=ExtResource("2_y4yse")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 14.711008, -15.35195, 6.7105503e-07)
+
+[node name="turrel5" parent="." unique_id=785755727 instance=ExtResource("2_y4yse")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.46259594, -41.824974, 1.8282277e-06)

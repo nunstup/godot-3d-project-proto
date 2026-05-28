@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://yu1kcb0x2w3v"]
+
+[ext_resource type="Script" uid="uid://blrkerryxjrtl" path="res://scripts/transferBehaviour.gd" id="1_wn8xw"]
+[ext_resource type="Material" uid="uid://buwc2sylxf2al" path="res://prot2.tres" id="2_ef0xd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0tnpc"]
+size = Vector3(6, 7, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtaks"]
+size = Vector3(6, 7, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kvpfn"]
+size = Vector3(11, 8, 4)
+
+[node name="transfer" type="StaticBody3D" unique_id=685940531]
+script = ExtResource("1_wn8xw")
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=1237445797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("2_ef0xd")
+mesh = SubResource("BoxMesh_0tnpc")
+
+[node name="collider" type="CollisionShape3D" parent="." unique_id=1810633073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_vtaks")
+
+[node name="area" type="Area3D" parent="." unique_id=417386447]
+visible = false
+
+[node name="areaMesh" type="CollisionShape3D" parent="area" unique_id=473432053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+shape = SubResource("BoxShape3D_kvpfn")
+
+[connection signal="body_entered" from="area" to="." method="_on_area_body_entered"]
+[connection signal="body_exited" from="area" to="." method="_on_area_body_exited"]

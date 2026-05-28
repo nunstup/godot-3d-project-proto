@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://vkucta1epjc"]
+
+[ext_resource type="Material" uid="uid://cjrgohlaxo5h3" path="res://prot.tres" id="1_lwur1"]
+
+[node name="anyroom2" type="CSGPolygon3D" unique_id=1983347893 groups=["level"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+use_collision = true
+flip_faces = true
+polygon = PackedVector2Array(-20, -24, -20, -16, -4, -16, 4, -16, 4, -8, 4, 0, -4, 0, -4, -8, -12, -8, -28, -8, -28, -16, -28, -24)
+depth = 10.0
+material = ExtResource("1_lwur1")
+
+[node name="exitPoint" type="Node3D" parent="." unique_id=761469816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -24, 0)

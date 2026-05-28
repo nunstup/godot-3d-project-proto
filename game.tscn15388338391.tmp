@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dfpwchnjd8gtc"]
+
+[ext_resource type="Material" uid="uid://dwkh4s1n1wva0" path="res://playerMat.tres" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://f81pnla00ggh" path="res://playerController.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://ng7p76dkuaf1" path="res://bullet.tscn" id="2_7jktm"]
+[ext_resource type="Sky" uid="uid://dytc1mwh8udxe" path="res://new_sky.tres" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://uv7gjo5rfein" path="res://turrel.tscn" id="5_7jktm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_feb5d"]
+size = Vector3(1.045, 0.29, 0.31)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e2o6t"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_feb5d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fc0e3"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7jktm"]
+
+[sub_resource type="Environment" id="Environment_feb5d"]
+background_mode = 1
+background_color = Color(0, 0.49943328, 0.93178433, 1)
+sky = ExtResource("2_e2o6t")
+ambient_light_source = 3
+glow_normalized = true
+glow_intensity = 8.0
+fog_mode = 1
+fog_light_color = Color(0.21860334, 0.5335285, 0.99999994, 1)
+fog_density = 1.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_fc0e3"]
+
+[sub_resource type="Compositor" id="Compositor_7jktm"]
+
+[node name="game" type="Node3D" unique_id=1797540726]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1753158742]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.7071068, 0, -0.7071068, 0.7071067, 0, 14, 14)
+projection = 1
+size = 20.0
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=206547170]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.377955, 1.5644542, -3.2122355)
+script = ExtResource("1_feb5d")
+movementSpeed = 10
+acceleration = 90
+gravity = 40
+jumpStrenght = 13
+maxFallSpeed = 20
+bulletScene = ExtResource("2_7jktm")
+shootingDelay = 0.5
+bulletSpeed = 1000.0
+bulletDamage = null
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="player" unique_id=1179253046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.41552854)
+material_override = ExtResource("1_80nbo")
+mesh = SubResource("BoxMesh_feb5d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=196982810]
+shape = SubResource("SphereShape3D_e2o6t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player" unique_id=428819023]
+material_override = ExtResource("1_80nbo")
+mesh = SubResource("SphereMesh_feb5d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=44048267]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2061363131]
+shape = SubResource("BoxShape3D_fc0e3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=288248411]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("BoxMesh_7jktm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1874318985]
+transform = Transform3D(-0.48296294, 0.77183425, 0.41354394, 0.1294095, -0.404175, 0.90548086, 0.8660254, 0.49083027, 0.095318854, 0, 0, 0)
+light_energy = 1.571
+shadow_enabled = true
+shadow_normal_bias = 0.0
+shadow_blur = 0.643
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DirectionalLight3D" unique_id=595082278]
+environment = SubResource("Environment_feb5d")
+camera_attributes = SubResource("CameraAttributesPractical_fc0e3")
+compositor = SubResource("Compositor_7jktm")
+
+[node name="turrel" parent="." unique_id=79954508 groups=["enemies"] instance=ExtResource("5_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8322043, 0.5, -8.184263)
+
+[node name="turrel2" parent="." unique_id=442228118 groups=["enemies"] instance=ExtResource("5_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.537008, 0.5, 6.348091)
